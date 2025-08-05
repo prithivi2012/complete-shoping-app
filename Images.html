@@ -1,0 +1,127 @@
+<html>
+    <head>
+        <title>🛍️Mywebsite</title>
+        <style>
+            body{
+                background-color: rgb(253, 0, 0);
+            }
+            .topnav{
+                overflow: hidden;
+                text-align: center;
+                background-color: blue;
+            }
+            .topnav a{
+                float: left;
+                color: rgb(253, 228, 0);
+                text-align: center;
+                padding: 14px 16px;
+                text-decoration: none;
+                font-size: large;
+            }
+            .active{
+                background-color: rgb(255, 102, 0);
+            }
+            .topnav a:hover {
+                color: aqua;
+            }
+            .slider-container {
+position: relative;
+max-width: 800px;
+margin: 40px auto;
+overflow: hidden;
+border-radius: 10px;
+box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+}
+.slider {
+display: flex;
+width: 100%;
+transition: transform 0.5s ease-in-out;
+}
+.slider img {
+width: 100%;
+flex-shrink: 0;
+}
+.prev, .next {
+position: absolute;
+top: 50%;
+transform: translateY(-50%);
+background-color: rgba(0,0,0,0.5);
+color: white;
+padding: 10px;
+cursor: pointer;
+border: none;
+font-size: 18px;
+border-radius: 50%;
+}
+.prev:hover, .next:hover {
+background-color: rgba(255,255,255,0.5);
+color: black;
+}
+.prev { left: 10px; }
+.next { right: 10px; }
+footer{
+                background-color: black;
+                color: #ffffff;
+                text-align: center;
+                padding: 20px;
+                position: relative;
+                bottom: 0px;
+                width: 100%;
+            }
+            .social-icons a{
+                margin: 10px;
+                text-decoration: none;
+                color:#ffffff ;
+                font-size: 24px;
+            }
+            .social-icons a:hover{
+                color: aqua;
+            }
+            .social-icons a.red:hover{
+                color:red;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="topnav">
+            <a href="Homewebsite .html">Home</a>
+            <a href="website1.html">about</a>
+            <a href="website2.html">contact</a>
+            <a class="active" href="Images.html">Images</a>
+        </div>
+        <h1>Our Gallery</h1>
+        <div class="slider-container">
+            <div class="slider" id="slider">
+                <img src="https://www.recipetineats.com/tachyon/2025/03/The-Chocolate-Chip-Cookie-of-my-dreams-_2.jpg">
+                <img src="https://5.imimg.com/data5/SELLER/Default/2022/9/SP/JJ/IK/105530986/ready-to-eat-mix-vegetable.jpeg">
+                <img src="https://png.pngtree.com/thumb_back/fh260/background/20231010/pngtree-refreshingly-vibrant-smoothie-ingredients-and-straws-displayed-on-a-textured-gray-image_13622870.png">
+            </div>
+            <button class="prev" onclick="prevSlide()">❮</button>
+            <button class="next" onclick="nextSlide()">❯</button>
+        </div>
+        <script>
+            const slider = document.getElementById('slider');
+            const slides = slider.getElementsByTagName('img');
+            let index = 0;
+            function showSlide(i) {
+                index = (i + slides.length) % slides.length;
+                slider.style.transform = `translateX(-${index * 100}%)`;
+            }
+            function nextSlide() {
+                showSlide(index + 1);
+            }
+            function prevSlide() {
+                showSlide(index - 1);
+            }
+            setInterval(nextSlide, 3000); // Auto-slide every 3 seconds
+        </script>
+        <footer>
+            <p>Follow us on:</p> 
+            <div class="social-icons">
+                <a href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtBILdC5ouxGYjeaYJPmVqMsSpsItocXSI5A&s" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a class="red" href="https://www.youtube.com/yourchannel" target="_blank"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p>&copy; 2025 Your Website Name. All rights reserved.</p>
+        </footer>
+    </body>
+</html>
